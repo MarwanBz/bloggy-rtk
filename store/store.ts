@@ -1,11 +1,14 @@
 import type { Action, ThunkAction } from "@reduxjs/toolkit";
 import { combineSlices, configureStore } from "@reduxjs/toolkit";
-import { counterSlice } from "./features/counter/counterSlice";
-import { quotesApiSlice } from "./features/quotes/quotesApiSlice";
+
+import { commentsApiSlice } from "./api/comments";
+import { counterSlice } from "../lib/features/counter/counterSlice";
+import { postsApiSlice } from "./api/posts";
+import { quotesApiSlice } from "../lib/features/quotes/quotesApiSlice";
 
 // `combineSlices` automatically combines the reducers using
 // their `reducerPath`s, therefore we no longer need to call `combineReducers`.
-const rootReducer = combineSlices(counterSlice, quotesApiSlice);
+const rootReducer = combineSlices(counterSlice, quotesApiSlice,  commentsApiSlice, postsApiSlice );
 // Infer the `RootState` type from the root reducer
 export type RootState = ReturnType<typeof rootReducer>;
 
@@ -16,10 +19,15 @@ export type RootState = ReturnType<typeof rootReducer>;
 export const makeStore = () => {
   return configureStore({
     reducer: rootReducer,
+    // [postsApiSlice.reducerPath]: postsApiSlice.reducer,
     // Adding the api middleware enables caching, invalidation, polling,
     // and other useful features of `rtk-query`.
     middleware: (getDefaultMiddleware) => {
-      return getDefaultMiddleware().concat(quotesApiSlice.middleware);
+      return getDefaultMiddleware().concat(
+        quotesApiSlice.middleware,
+        postsApiSlice.middleware,
+        commentsApiSlice.middleware
+      );
     },
   });
 };

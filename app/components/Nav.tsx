@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-
 import styles from "../styles/layout.module.css";
+import { usePathname } from "next/navigation";
 
 export const Nav = () => {
   const pathname = usePathname();
@@ -31,6 +30,14 @@ export const Nav = () => {
         href="/quotes"
       >
         Quotes
+      </Link>
+      <Link
+        className={`${styles.link} ${
+          pathname === "/comments" ? styles.active : ""
+        }`}
+        href="/comments"
+      >
+        Comments
       </Link>
     </nav>
   );

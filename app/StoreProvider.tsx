@@ -1,10 +1,12 @@
 "use client";
-import type { AppStore } from "@/lib/store";
-import { makeStore } from "@/lib/store";
-import { setupListeners } from "@reduxjs/toolkit/query";
-import type { ReactNode } from "react";
+
 import { useEffect, useRef } from "react";
+
+import type { AppStore } from "@/store/store";
 import { Provider } from "react-redux";
+import type { ReactNode } from "react";
+import { makeStore } from "@/store/store";
+import { setupListeners } from "@reduxjs/toolkit/query";
 
 interface Props {
   readonly children: ReactNode;
